@@ -677,3 +677,4 @@ button.ctx:focus-visible { outline: 2px solid var(--garance); outline-offset: 2p
 .note-travail[open] > summary { margin-bottom: 1rem; }
 .note-travail { font-size: .98rem; }
 .maj-note { background: var(--surligne); padding: .7rem 1rem; border-left: 3px solid var(--garance); font: .95rem/1.5 var(--sans); margin: 1rem 0; }
+.ctx-index { max-width: 46rem; padding: 1.5rem 0 3rem; }
