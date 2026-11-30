@@ -678,3 +678,6 @@ button.ctx:focus-visible { outline: 2px solid var(--garance); outline-offset: 2p
 .note-travail { font-size: .98rem; }
 .maj-note { background: var(--surligne); padding: .7rem 1rem; border-left: 3px solid var(--garance); font: .95rem/1.5 var(--sans); margin: 1rem 0; }
 .ctx-index { max-width: 46rem; padding: 1.5rem 0 3rem; }
+.lien-ctx { margin: .8rem 0 0; font: 500 .92rem var(--sans); }
+.lien-ctx a { color: var(--garance); text-decoration: none; border-bottom: 1px solid currentColor; }
+button.ctx::after { content: "↗"; font: 500 .62em var(--sans); color: var(--garance); margin-left: .12em; vertical-align: super; }
