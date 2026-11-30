@@ -220,6 +220,25 @@
     bulle.querySelector("a, .fermer").focus({ preventScroll: true });
   });
 
+  /* ---------- Rappels de l'historien (termes en pointillés) ---------- */
+  const CTX = (() => { const s = $("#contextes"); try { return s ? JSON.parse(s.textContent) : {}; } catch (e) { return {}; } })();
+  let ctxAvant = null;
+  document.addEventListener("click", e => { ctxAvant = bouton; }, true);
+  document.addEventListener("click", e => {
+    const b = e.target.closest("button.ctx");
+    if (!b) return;
+    if (ctxAvant === b) return;   // second clic : la bulle vient d'être fermée
+    const c = CTX[b.dataset.c]; if (!c) return;
+    bouton = b; b.setAttribute("aria-expanded", "true");
+    bulle.innerHTML = `<button class="fermer" aria-label="Fermer">×</button><h2>L'historien explique</h2><div class="item"><span class="ctx-th">${esc(c.th)}</span><p class="ctx-t">${esc(c.t)}</p><p>${esc(c.r)}</p><a class="ctx-lien" href="${R}${esc(c.u)}">Lire la note de l'historien →</a></div>`;
+    bulle.hidden = false;
+    const r = b.getBoundingClientRect();
+    bulle.style.top = (window.scrollY + r.bottom + 8) + "px";
+    bulle.style.left = Math.max(8, Math.min(window.scrollX + r.left - 40, window.scrollX + document.documentElement.clientWidth - bulle.offsetWidth - 8)) + "px";
+    $(".fermer", bulle).addEventListener("click", fermerBulle);
+    bulle.querySelector("a, .fermer").focus({ preventScroll: true });
+  });
+
   /* ---------- Sommaire local actif ---------- */
   const som = $$(".sommaire a");
   if (som.length && "IntersectionObserver" in window) {
